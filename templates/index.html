@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>AI Cyber Attack Detection System</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #17365d;
+            text-align: center;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-top: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #cccccc;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: #1769aa;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #0b4779;
+        }
+
+        .result {
+            padding: 15px;
+            margin-top: 20px;
+            background: #e5f3ff;
+            border-radius: 6px;
+        }
+
+        .attack {
+            background: #ffe1e1;
+            color: #a00000;
+        }
+
+        .normal {
+            background: #dff5e5;
+            color: #12652a;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #17365d;
+            color: white;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI-Based Cyber Attack Detection System</h1>
+
+    <div class="card">
+
+        <h2>Network Traffic Analysis</h2>
+
+        <form action="/detect" method="POST">
+
+            <label>Connections per minute</label>
+            <input type="number" name="connections"
+                   min="0" max="1000000" value="50" required>
+
+            <label>Failed Login Attempts</label>
+            <input type="number" name="failed_logins"
+                   min="0" max="1000000" value="1" required>
+
+            <label>Number of Unique Ports</label>
+            <input type="number" name="unique_ports"
+                   min="1" max="65535" value="3" required>
+
+            <label>Bytes per Second</label>
+            <input type="number" name="bytes_per_sec"
+                   min="0" max="1000000000" value="20000" required>
+
+            <label>Packets per Second</label>
+            <input type="number" name="packets_per_sec"
+                   min="0" max="10000000" value="100" required>
+
+            <button type="submit">
+                Analyse Network Activity
+            </button>
+
+        </form>
+
+        {% if prediction %}
+
+            {% if prediction == "Normal" %}
+
+                <div class="result normal">
+
+                    <h2>Normal Network Activity</h2>
+
+                    <p>No attack category was predicted.</p>
+
+                    <p>Model Confidence: {{ confidence }}%</p>
+
+                </div>
+
+            {% else %}
+
+                <div class="result attack">
+
+                    <h2>Cybersecurity Alert!</h2>
+
+                    <p>Detected Category: {{ prediction }}</p>
+
+                    <p>Model Confidence: {{ confidence }}%</p>
+
+                    <p>Recommended Action: Investigate this activity.</p>
+
+                </div>
+
+            {% endif %}
+
+        {% endif %}
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Detection History</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Connections</th>
+                    <th>Failed Logins</th>
+                    <th>Unique Ports</th>
+                    <th>Prediction</th>
+                    <th>Confidence</th>
+                    <th>Timestamp</th>
+                </tr>
+
+                {% for record in records %}
+
+                <tr>
+
+                    <td>{{ record[0] }}</td>
+                    <td>{{ record[1] }}</td>
+                    <td>{{ record[2] }}</td>
+                    <td>{{ record[3] }}</td>
+                    <td>{{ record[6] }}</td>
+                    <td>{{ record[7] }}%</td>
+                    <td>{{ record[8] }}</td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="7">No detection records available.</td>
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
